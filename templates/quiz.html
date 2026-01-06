@@ -1,0 +1,36 @@
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <h2>🧠 AI Generated Quiz</h2>
+
+        <form action="/submit" method="post">
+
+            {% for q in quiz %}
+            <div class="question-box">
+
+                <div class="question">
+                    {{ loop.index }}. {{ q.question }}
+                </div>
+
+                {% set qname = "q" ~ loop.index0 %}
+                {% for opt in q.options %}
+                <label class="option">
+                    <input type="radio" name="{{ qname }}" value="{{ opt }}" required>
+                    {{ opt }}
+                </label>
+                {% endfor %}
+
+                <input type="hidden" name="ans_{{ qname }}" value="{{ q.answer }}">
+            </div>
+            {% endfor %}
+
+            <button class="submit-btn" type="submit">Submit Quiz</button>
+
+        </form>
+    </div>
+</body>
+</html>

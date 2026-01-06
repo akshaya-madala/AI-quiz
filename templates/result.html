@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+
+</head>
+<body>
+    <div class="result-card">
+        <h2>📝 Quiz Completed!</h2>
+
+        <div class="score">
+            {{ score }} / {{ total }}
+        </div>
+
+        <div class="message">
+            {% if score == total %}
+                🎉 Excellent! Perfect score!
+            {% elif score > total/2 %}
+                👍 Good job! Keep practicing
+            {% else %}
+                ❌ Don't worry! Try again and improve 💪
+            {% endif %}
+        </div>
+
+        <a href="/" class="btn">Try Another Quiz</a>
+
+        <div class="footer">
+            Powered by Gemini AI & Flask
+        </div>
+    </div>
+</body>
+</html>
